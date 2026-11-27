@@ -7,9 +7,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * request_withdrawal() below closes CVE-2026-16577 (a vendor manipulating their
- * reverse-withdrawal ledger because the competing plugin never validated the client-supplied
- * payment amount against the vendor's real balance) by construction: this method takes NO
+ * request_withdrawal() below guards against a vendor manipulating a withdrawal by submitting
+ * their own payment amount, by construction: this method takes NO
  * amount parameter from any caller at all. The payable amount is always computed here, fresh,
  * as SUM(vendor_amount) over that vendor's own 'available' ledger rows -- there is no
  * withdrawal code path anywhere in this plugin that accepts a number typed or submitted by

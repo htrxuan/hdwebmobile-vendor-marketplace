@@ -7,9 +7,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Closes CVE-2026-16564 (a Dokan REST endpoint that let one vendor account change the status
- * of ANY order on the marketplace, including other vendors' and the store's own, because
- * ownership was never verified) by construction: this plugin never lets a vendor touch a
+ * Guards against one vendor changing the status of ANY order on the marketplace (including
+ * other vendors' and the store's own) by construction: this plugin never lets a vendor touch a
  * WooCommerce order's own status at all -- there is no code path here or in
  * class-hdvm-dashboard.php that calls $order->set_status() from vendor-facing code. Instead,
  * each vendor can only set a small custom "shipped" flag on their OWN order line item
@@ -93,7 +92,7 @@ final class HDVM_Order
     /**
      * The only place a vendor's per-item shipping status is ever written. Returns a
      * WP_Error (never silently fails) if the acting user does not actually own the
-     * product behind this specific order item -- the check that closes CVE-2026-16564.
+     * product behind this specific order item.
      */
     public static function set_item_status($order_id, $item_id, $status, $acting_user_id)
     {

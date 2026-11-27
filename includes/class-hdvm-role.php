@@ -7,8 +7,8 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Closes CVE-2026-11987 (IDOR letting a subscriber-level account read other vendors'
- * unpublished/draft products) by construction, not by writing our own ownership-check code.
+ * Guards against an IDOR letting a low-privilege account read other vendors' unpublished/draft
+ * products by construction, not by writing our own ownership-check code.
  * WooCommerce registers the 'product' post type with `capability_type => 'product'` and
  * `map_meta_cap => true` (confirmed by reading class-wc-post-types.php directly), which means
  * WordPress core's own map_meta_cap() already enforces per-author ownership on every
